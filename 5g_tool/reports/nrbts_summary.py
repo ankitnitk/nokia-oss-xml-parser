@@ -159,21 +159,23 @@ def _build_nrbts_details(wb, fmt, log, rows):
 # ---------------------------------------------------------------------------
 
 _NRCELL_COLS = [
-    'MRBTS ID', 'NRBTS ID', 'NRBTS Name', 'NRCELL ID', 'Name', 'Cell Name',
+    'MRBTS ID', 'NRBTS ID', 'NRBTS Name', 'NRCELL ID', 'nrCellIdentity',
+    'Name', 'Cell Name',
     'Sector ID', 'Admin State', 'TAC', 'PCI', 'RSI', 'NRARFCN',
     'Bandwidth (MHz)', 'SSPBCH Block Power (dBm)', 'CSIRS Power (dBm)',
     'Mimo Mode', 'Tilt Offset', 'Tilt', 'Left Edge Angle', 'Right Edge Angle',
     'Beam Set in Use',
 ]
 _NRCELL_NUM = {
-    'MRBTS ID', 'NRBTS ID', 'NRCELL ID', 'Sector ID', 'TAC', 'PCI', 'RSI',
+    'MRBTS ID', 'NRBTS ID', 'NRCELL ID', 'nrCellIdentity', 'Sector ID',
+    'TAC', 'PCI', 'RSI',
     'NRARFCN', 'Bandwidth (MHz)', 'SSPBCH Block Power (dBm)',
     'CSIRS Power (dBm)', 'Tilt Offset', 'Tilt', 'Left Edge Angle',
     'Right Edge Angle',
 }
 _NRCELL_WIDTHS = {
     'MRBTS ID': 12, 'NRBTS ID': 12, 'NRBTS Name': 28, 'NRCELL ID': 10,
-    'Name': 28, 'Cell Name': 28, 'Sector ID': 9, 'Admin State': 12,
+    'nrCellIdentity': 15, 'Name': 28, 'Cell Name': 28, 'Sector ID': 9, 'Admin State': 12,
     'TAC': 9, 'PCI': 7, 'RSI': 7, 'NRARFCN': 11, 'Bandwidth (MHz)': 14,
     'SSPBCH Block Power (dBm)': 15, 'CSIRS Power (dBm)': 14,
     'Mimo Mode': 38, 'Tilt Offset': 11, 'Tilt': 8,
@@ -193,6 +195,7 @@ def _iter_nrcell_rows(network):
             'NRBTS ID':    nrbts,
             'NRBTS Name':  get(nrbts_rec, 'name'),
             'NRCELL ID':   get(rec, 'NRCELL'),
+            'nrCellIdentity': get(rec, 'nrCellIdentity'),
             'Name':        get(rec, 'name'),
             'Cell Name':   cell_name,
             'Sector ID':   _sector_id(cell_name),
