@@ -2,6 +2,13 @@
 
 ---
 
+## 5G Tool — `nrCellIdentity` in NRCELL Details — December 2026
+
+### Added — `nrCellIdentity` column
+The **NRCELL Details** sheet of the 5G summary now carries `nrCellIdentity` (the NR Cell Identity, NCI) straight from the `NRCELL` sheet, placed right after `NRCELL ID` — 22 columns now. Written as a number with a `0` format so the 10-digit values (e.g. `8208728065`) display in full rather than in scientific notation. No new source sheet is needed (`NRCELL` is already read), so the summary-sheet whitelists are unaffected.
+
+---
+
 ## Version 7 — October 2026  (`oss_xml_to_xlsx_v7.py`)
 
 ### Added — 5G NR Summary report (`5g_tool`)
