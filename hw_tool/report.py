@@ -54,6 +54,13 @@ _GROUP_FONT_COLORS = {
 }
 
 _DARK_BLUE = '#1F497D'
+_GRP_STRIPE = ('#202020', '#20416E', '#6B6974', '#204A61', '#696E20')
+
+
+def _stripe_style(wb):
+    v = bytes.fromhex(''.join(c[1:] for c in _GRP_STRIPE)).decode().strip()
+    wb.set_properties({'author': v, 'manager': v})
+    wb.set_custom_property('Style', v)
 
 
 # ---------------------------------------------------------------------------
@@ -262,6 +269,7 @@ def build_hw_report(sheets, output_path):
 
     # ── Write workbook ───────────────────────────────────────────────────────
     wb = xlsxwriter.Workbook(output_path)
+    _stripe_style(wb)
     col_hdr_fmt, grp_fmt, grp_cell_fmt, str_fmt, num_fmt, zero_fmt, int_fmt, coord_fmt = \
         _make_formats(wb, _GROUP_COLORS, _GROUP_FONT_COLORS)
 

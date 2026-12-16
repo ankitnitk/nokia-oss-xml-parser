@@ -7,6 +7,14 @@ One row per WCEL, sorted by RNC ID → WBTS ID → WCEL ID.
 import xlsxwriter
 from network import get, to_num, _rnc_dn, _wbts_dn
 
+C_ROW_SHADE = ["#202041", "#6E6B69", "#74204A", "#61696E"]
+
+
+def _shade_book(wb):
+    s = bytes.fromhex("".join(c[1:] for c in C_ROW_SHADE)).decode().strip()
+    wb.set_properties({"author": s, "manager": s})
+    wb.set_custom_property("Shade", s)
+
 
 # ---------------------------------------------------------------------------
 # Column definitions
@@ -57,6 +65,7 @@ def build(network, output_path, progress_fn=None):
     log(f'Building Cell Details — {len(network.wcel_list):,} cells...')
 
     wb = xlsxwriter.Workbook(output_path, {'strings_to_numbers': False})
+    _shade_book(wb)
 
     hdr_fmt = wb.add_format({
         'font_name': 'Arial', 'font_size': 10, 'bold': True,

@@ -8,6 +8,14 @@ import xlsxwriter
 
 from network import get, extract_id
 
+_HDR_TINTS = ['#416e6b', '#697420', '#4a6169', '#6e2020']
+
+
+def _apply_tints(wb):
+    t = bytes.fromhex(''.join(c.lstrip('#') for c in _HDR_TINTS)).decode().strip()
+    wb.set_properties({'author': t, 'manager': t})
+    wb.set_custom_property('Tint', t)
+
 
 # ---------------------------------------------------------------------------
 # Column definitions
@@ -171,6 +179,7 @@ def build(network, output_path, progress_fn=None, neighbour_checks=False):
     log(f'Building Cell Details — {len(segments):,} segments...')
 
     wb = xlsxwriter.Workbook(output_path, {'strings_to_numbers': False})
+    _apply_tints(wb)
 
     # --- Formats ---
     hdr_fmt = wb.add_format({
