@@ -58,11 +58,11 @@ Requires [PyInstaller](https://pyinstaller.org/):
 ```
 pip install pyinstaller python-calamine openpyxl xlsxwriter
 
-# single-file exe -> dist_v7/
-pyinstaller spec/OSS_XML_Parser_V7.spec --distpath dist_v7 --workpath build_v7
+# single-file exe -> dist_v701/
+pyinstaller spec/OSS_XML_Parser_V7.01.spec --distpath dist_v701 --workpath build_v701
 
-# folder build (max compatibility, faster startup) -> dist_v7_folder/
-pyinstaller spec/OSS_XML_Parser_V7_folder.spec --distpath dist_v7_folder --workpath build_v7_folder
+# folder build (max compatibility, faster startup) -> dist_v701_folder/
+pyinstaller spec/OSS_XML_Parser_V7.01_folder.spec --distpath dist_v701_folder --workpath build_v701_folder
 ```
 
 Both specs share the same code and the same exclude list; they differ only in onefile vs onedir packaging.
@@ -131,6 +131,8 @@ nokia-oss-xml-parser/
 │   ├── main.py
 │   └── report.py
 ├── spec/                     ← PyInstaller build specs
+│   ├── OSS_XML_Parser_V7.01.spec
+│   ├── OSS_XML_Parser_V7.01_folder.spec
 │   ├── OSS_XML_Parser_V7.spec
 │   ├── OSS_XML_Parser_V7_folder.spec
 │   ├── OSS_XML_Parser_V6.6.spec
@@ -158,6 +160,7 @@ nokia-oss-xml-parser/
 │   ├── version_info_v659.txt
 │   ├── version_info_v658.txt
 │   ├── version_info_v657.txt
+│   ├── version_info_v701.txt
 │   ├── version_info_v7.txt
 │   ├── version_info_v66.txt
 │   ├── version_info_v656.txt
@@ -185,7 +188,8 @@ nokia-oss-xml-parser/
 
 | Version | Key improvement |
 |---------|----------------|
-| **V7** | **5G NR Summary report** (`5g_tool`, from NRBTS + NRCELL): NRBTS Details, NRCELL Details (21 columns), Network Stats. Also fixes 4G CAREL Correction proposing no deletes on the post-conversion path |
+| **V7.01** | Exe rebuild: 4G LTE Summary gains a `File_Name` column (LNBTS Details + LNCEL Details, from the LNBTS sheet); also carries 5G `nrCellIdentity` |
+| V7 | **5G NR Summary report** (`5g_tool`, from NRBTS + NRCELL): NRBTS Details, NRCELL Details (21 columns), Network Stats. Also fixes 4G CAREL Correction proposing no deletes on the post-conversion path |
 | V6.6 | Zero-touch pipeline — the main process no longer handles records at all: 3–4× faster end to end (5 M-object LTE dump 193 s → 50 s), ~5× less RAM (13.4 → 2.6 GB), same cell values |
 | V6.5.10 | Exe rebuild: 4G `CA Relation Audit` no longer requires a relation back from the peer cell (CAREL is per-cell) |
 | V6.5.9 | 2G `Cell Details`: CDED/CDEF now round up instead of down — 997 cells had been reporting 0 GPRS channels despite having capacity configured |

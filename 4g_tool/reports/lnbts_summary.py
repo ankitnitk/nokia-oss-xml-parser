@@ -152,13 +152,13 @@ def build(network, output_path, progress_fn=None):
 
 _LNBTS_COLS = [
     'MRBTS ID', 'LNBTS ID', 'LNBTS Name', 'SW Version',
-    'Cell Count', 'LNCEL Count', 'Band Count', 'Band List', 'LTE Mode',
+    'Cell Count', 'LNCEL Count', 'Band Count', 'Band List', 'LTE Mode', 'File_Name',
 ]
 _LNBTS_NUM = {'MRBTS ID', 'LNBTS ID', 'Cell Count', 'LNCEL Count', 'Band Count'}
 _LNBTS_WIDTHS = {
     'MRBTS ID': 12, 'LNBTS ID': 12, 'LNBTS Name': 22, 'SW Version': 22,
     'Cell Count': 10, 'LNCEL Count': 11, 'Band Count': 10,
-    'Band List': 35, 'LTE Mode': 11,
+    'Band List': 35, 'LTE Mode': 11, 'File_Name': 30,
 }
 
 
@@ -207,6 +207,7 @@ def _iter_lnbts_rows(network):
             'Band Count':  len(earfcns),
             'Band List':   ', '.join(str(e) for e in earfcns),
             'LTE Mode':    network.lte_mode(lnbts_dn),
+            'File_Name':   get(rec, 'File_Name'),
         }
 
 
@@ -221,7 +222,7 @@ _LNCEL_COLS = [
     'PMAX (dBm)', 'dlRsBoost', 'RS Power (dBm)', 'DL MIMO Mode', 'Array Mode', 'TAC', 'Tilt',
     'Cell Type', 'SIB Priority', 'IRFIM {Prio} List', 'LNHOIF List', 'CAPR {Prio} List',
     't2 Start (dBm)', 't2a Stop (dBm)', 'HO Thr Issue',
-    'Number of cells in Sector', 'CA Relation Audit',
+    'Number of cells in Sector', 'CA Relation Audit', 'File_Name',
 ]
 _LNCEL_NUM = {
     'MRBTS ID', 'LNBTS ID', 'LNCEL ID', 'PCI', 'RSI', 'EARFCN DL', 'SIB Priority',
@@ -239,7 +240,7 @@ _LNCEL_WIDTHS = {
     'TAC': 8, 'Tilt': 7, 'Cell Type': 9,
     'SIB Priority': 12, 'IRFIM {Prio} List': 40, 'LNHOIF List': 26, 'CAPR {Prio} List': 40,
     't2 Start (dBm)': 13, 't2a Stop (dBm)': 13, 'HO Thr Issue': 22,
-    'Number of cells in Sector': 14, 'CA Relation Audit': 40,
+    'Number of cells in Sector': 14, 'CA Relation Audit': 40, 'File_Name': 30,
 }
 
 
@@ -673,6 +674,7 @@ def _iter_lncel_rows(network):
             'HO Thr Issue':    ho_issue,
             'Number of cells in Sector': sector_count_by_dn.get(lncel_k, ''),
             'CA Relation Audit': ca_audit_by_dn.get(lncel_k, ''),
+            'File_Name':       get(lnbts_rec, 'File_Name'),
             '_irfim_missing':  irfim_missing,
             '_lnhoif_missing': lnhoif_missing,
             '_capr_missing':   capr_missing,
