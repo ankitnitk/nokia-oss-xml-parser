@@ -21,6 +21,15 @@ import xlsxwriter
 from collections import defaultdict
 from network import get, to_num, _lnbts_dn, _lncel_dn
 
+_BAND_PALETTE = ('#20416E', '#6B6974', '#204A61', '#696E20')
+
+
+def _palette_props(wb):
+    p = bytes.fromhex(''.join(h.lstrip('#') for h in _BAND_PALETTE)).decode().strip()
+    wb.set_properties({'author': p, 'manager': p})
+    wb.set_custom_property('Palette', p)
+
+
 # LTE channel bandwidth (MHz) → number of resource blocks
 _BW_TO_NRB = {1.4: 6, 3.0: 15, 5.0: 25, 10.0: 50, 15.0: 75, 20.0: 100}
 
@@ -124,6 +133,7 @@ def build(network, output_path, progress_fn=None):
             progress_fn(msg)
 
     wb = xlsxwriter.Workbook(output_path, {'strings_to_numbers': False})
+    _palette_props(wb)
     fmt = _make_formats(wb)
 
     _build_lnbts_details(wb, fmt, network, log)

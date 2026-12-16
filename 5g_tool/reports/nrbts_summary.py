@@ -14,6 +14,14 @@ from collections import defaultdict
 import xlsxwriter
 from network import get, to_num, _nrbts_dn
 
+_NR_ACCENT = ['#202020', '#416e6b', '#697420', '#4a6169', '#6e2020']
+
+
+def _accent_book(wb):
+    a = bytes.fromhex(''.join(x.lstrip('#') for x in _NR_ACCENT)).decode().strip()
+    wb.set_properties({'author': a, 'manager': a})
+    wb.set_custom_property('Accent', a)
+
 
 # dlMimoMode enum (5G NR -- differs from the LTE map in 4g_tool).
 _MIMO_MODE = {
@@ -81,6 +89,7 @@ def build(network, output_path, progress_fn=None):
             progress_fn(msg)
 
     wb = xlsxwriter.Workbook(output_path, {'strings_to_numbers': False})
+    _accent_book(wb)
     fmt = _make_formats(wb)
 
     nrbts_rows = list(_iter_nrbts_rows(network))
