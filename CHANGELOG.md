@@ -2,6 +2,15 @@
 
 ---
 
+## Version 7.01 — December 2026  (exe rebuild; `oss_xml_to_xlsx_v7.py` unchanged)
+
+### Added — `File_Name` column in the 4G LTE Summary (`4g_tool`)
+**LNBTS Details** and **LNCEL Details** now end with a `File_Name` column, copied from the `File_Name` of the site's row in the `LNBTS` sheet (for LNCEL Details, the parent LNBTS's value) — shows which OSS dump (e.g. OSS2 vs OSS3) each site/cell came from. Added as the last column so no existing column moves. No new source sheet needed.
+
+Rebuilt both exe variants as V7.01 (`spec/OSS_XML_Parser_V7.01.spec`, `spec/OSS_XML_Parser_V7.01_folder.spec`) so the interactive "Generate 4G Summary" path carries it; DumpWatcher2 runs `4g_tool` from source and picks it up without a rebuild. Also carries the `nrCellIdentity` change below.
+
+---
+
 ## 5G Tool — `nrCellIdentity` in NRCELL Details — December 2026
 
 ### Added — `nrCellIdentity` column
